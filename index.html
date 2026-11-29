@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#163f37"><meta name="description" content="Distribuye un monto en divisa entre cajas, revisa su equivalencia en pesos e imprime cada caja."><title>Fraccionador · Alejandro Toral</title><link rel="icon" href="marca.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="iconos/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="preload" href="cotizaciones-recientes.json" as="fetch" crossorigin><meta name="apple-mobile-web-app-title" content="Fraccionador">  <script type="module" crossorigin src="./assets/index-6OhrubjK.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BDPirIBb.css">
+<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#163f37"><meta name="description" content="Distribuye un monto en divisa entre cajas, revisa su equivalencia en pesos e imprime cada caja."><title>Fraccionador · Alejandro Toral</title><link rel="icon" href="marca.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="iconos/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="preload" href="cotizaciones-recientes.json" as="fetch" crossorigin><meta name="apple-mobile-web-app-title" content="Fraccionador">  <script type="module" crossorigin src="./assets/index-BMjTsp0b.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D4so-wEJ.css">
 </head>
 <body>
 <div id="fallaNavegador" role="alert" hidden style="position:sticky;top:0;z-index:50;padding:12px 16px;background:#fbe9e3;color:#7a2e16;border-bottom:1px solid #e8b8a6;font:600 15px/1.45 'Segoe UI',system-ui,sans-serif"></div>
@@ -27,7 +27,7 @@
 <button id="ayuda" class="navbtn"><i data-icon="ayuda"></i><span>Guía <span class="extra">rápida</span></span></button>
 </nav></div></header>
 <main class="wrap">
-<div id="actualizacion" class="aviso-version" role="status" hidden><span>Hay una versión nueva del Fraccionador. Tu captura se conserva al actualizar.</span><button type="button" id="actualizar">Actualizar</button></div>
+
 <div class="layout">
 <section class="panel captura" aria-labelledby="tDatos">
 <div class="panel-cab"><div class="titulo-ayuda"><h2 id="tDatos">Operación</h2><button type="button" class="ayuda-seccion" data-seccion="captura" aria-label="Ayuda: capturar una operación" title="¿Cómo capturo una operación?"><i data-icon="ayuda"></i></button></div><button type="button" id="nuevaOperacion" class="sutil"><i data-icon="nueva"></i><span>Nueva operación</span></button></div>
@@ -56,7 +56,8 @@
 </div>
 <!-- Datos internos para diagnóstico y pruebas; no se muestran en la pantalla operativa. -->
 <div id="diagnostico" hidden><span id="topres"></span><span id="topexacto"></span><span id="maxres"></span><span id="margenres"></span><span id="reglasres"></span><span id="semillares"></span><span id="limites"></span><span id="capacidad"></span><div id="resumencajas"><table><tbody id="cajasres"></tbody></table><span id="cajasnota"></span></div></div>
-<footer class="pie"><span>Desarrollado por Alejandro Toral · Developer</span><span class="pie-enlaces"><button type="button" class="enlace" id="abrirComentarios">Comentarios</button><a class="enlace" id="abrirTerminos" href="terminos/">Términos de uso</a></span></footer></main>
+<footer class="pie"><span class="pie-firma"><img class="pie-toro" src="toro.svg" alt="" width="20" height="25">Desarrollado por Alejandro Toral · Developer</span><span class="pie-enlaces"><button type="button" class="enlace" id="abrirComentarios">Comentarios</button><a class="enlace" id="abrirTerminos" href="terminos/">Términos de uso</a></span></footer></main>
+<div id="avisoActualizada" class="aviso-actualizada" role="status" hidden>El Fraccionador se actualizó. Tu operación sigue igual.</div>
 <dialog id="operacion" aria-labelledby="tOperacion"><div class="titulo-ayuda"><h2 id="tOperacion"><i data-icon="recuperar"></i> Guardar o recuperar</h2><button type="button" class="ayuda-seccion" data-seccion="guardar" aria-label="Ayuda: guardar y recuperar" title="¿Cómo guardo y recupero?"><i data-icon="ayuda"></i></button></div><p>Copia el código de la operación y guárdalo: con él vuelves a abrir exactamente el mismo reparto.</p>
 <form id="cargar"><label for="codigo">Código de la operación</label><input id="codigo" placeholder="Pega aquí un código guardado" autocomplete="off"><div class="actions"><button class="primario"><i data-icon="recuperar"></i>Abrir reparto</button><button type="button" id="copiar" disabled><i data-icon="guardar"></i>Copiar código actual</button><button type="button" id="reiniciar"><i data-icon="nueva"></i>Nueva operación</button></div></form>
 <small id="avisoOperacion" role="status"></small><form method="dialog" class="cerrar"><button>Cerrar</button></form></dialog>
