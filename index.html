@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#163f37"><meta name="description" content="Distribuye un monto en divisa entre cajas, revisa su equivalencia en pesos e imprime cada caja."><title>Fraccionador · Alejandro Toral</title><link rel="icon" href="marca.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="iconos/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="preload" href="cotizaciones-recientes.json" as="fetch" crossorigin><meta name="apple-mobile-web-app-title" content="Fraccionador">  <script type="module" crossorigin src="./assets/index-D5hJKiZX.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-rPpuk-fi.css">
+<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#163f37"><meta name="description" content="Distribuye un monto en divisa entre cajas, revisa su equivalencia en pesos e imprime cada caja."><title>Fraccionador · Alejandro Toral</title><link rel="icon" href="marca.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="iconos/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="preload" href="cotizaciones-recientes.json" as="fetch" crossorigin><meta name="apple-mobile-web-app-title" content="Fraccionador">  <script type="module" crossorigin src="./assets/index-CPWORy1R.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DJ0bukb-.css">
 </head>
 <body>
 <div id="apertura" aria-hidden="true"><div class="ap-pila">
@@ -86,7 +86,7 @@
 <section id="continuar" class="continuar" hidden aria-labelledby="contTitulo">
 <p class="cont-titulo" id="contTitulo">Tienes una caja sin terminar</p>
 <p id="contDetalle" class="cont-detalle"></p><p id="contSigue" class="cont-sigue"></p>
-<button type="button" id="continuarCaja" class="primario grande"><i data-icon="flecha"></i><span id="continuarTexto">Continuar</span></button>
+<div class="cont-acciones"><button type="button" id="continuarCaja" class="primario grande"><i data-icon="flecha"></i><span id="continuarTexto">Continuar</span></button><button type="button" id="cerrarSinTerminar" class="grande">Cerrar sin terminar</button></div>
 <div id="contOtros" class="cont-otros" hidden><p>Otras cajas sin terminar:</p><div id="contLista"></div></div>
 </section>
 <div id="esqueleto" class="esqueleto" hidden aria-busy="true" aria-label="Recuperando la operación"><span class="esq esq-totales"></span><span class="esq esq-caja"></span><span class="esq esq-caja"></span><span class="esq esq-siguiente"></span><span class="esq esq-fila"></span><span class="esq esq-fila"></span><span class="esq esq-fila"></span></div>
@@ -101,6 +101,7 @@
 <div class="sig-datos"><p class="sig-titulo" id="sigTitulo"></p><p class="sig-divisa" id="sigDivisa"></p><p class="sig-pesos" id="sigPesos"></p><p class="sig-saldo" id="sigSaldo"></p></div>
 <button type="button" id="marcarSiguiente" class="primario grande"><i data-icon="marcado"></i><span>Marcar como realizada</span></button>
 </section>
+<section id="cajaCerrada" class="cerrada" hidden><p><b>Cerrada sin terminar</b></p><p id="cerradaTexto"></p></section>
 <section id="cajaCompletada" class="completada" hidden><p><i data-icon="marcado"></i><b id="completadaTitulo">Caja completada</b></p><p id="completadaTexto"></p><button type="button" id="imprimirCierre"><i data-icon="impresora"></i>Imprimir resumen de cierre</button><button type="button" id="irSiguienteCaja" class="primario" hidden></button></section>
 <div class="avance"><div class="avance-fila"><p id="avanceTexto" class="avance-texto"></p><p id="estadoGuardado" class="estado-guardado" role="status" aria-live="polite"></p></div><div class="avance-barra" aria-hidden="true"><span id="avanceBarra"></span></div></div>
 <div class="scroll"><table class="tabla-partidas"><thead><tr><th scope="col">Realizada</th><th scope="col" id="thDivisa">Esta partida</th><th scope="col">En pesos (MXN)</th><th scope="col" id="thSaldo">Saldo después de esta fila</th></tr></thead><tbody id="filas"></tbody></table></div>
@@ -111,7 +112,10 @@
 </div>
 <!-- Datos internos para diagnóstico y pruebas; no se muestran en la pantalla operativa. -->
 <div id="diagnostico" hidden><span id="topres"></span><span id="topexacto"></span><span id="maxres"></span><span id="margenres"></span><span id="reglasres"></span><span id="semillares"></span><span id="limites"></span><span id="capacidad"></span><div id="resumencajas"><table><tbody id="cajasres"></tbody></table><span id="cajasnota"></span></div></div>
-<footer class="pie"><span class="pie-firma"><img class="pie-toro" src="toro.svg" alt="" width="20" height="25">Desarrollado por Alejandro Toral · Developer</span><span class="pie-enlaces"><button type="button" class="enlace" id="abrirComentarios">Comentarios</button><a class="enlace" id="abrirTerminos" href="terminos/">Términos de uso</a></span></footer><dialog id="dialogoCambio" aria-labelledby="tCambio"><h2 id="tCambio">Este reparto ya está empezado</h2>
+<footer class="pie"><span class="pie-firma"><img class="pie-toro" src="toro.svg" alt="" width="20" height="25">Desarrollado por Alejandro Toral · Developer</span><span class="pie-enlaces"><button type="button" class="enlace" id="abrirComentarios">Comentarios</button><a class="enlace" id="abrirTerminos" href="terminos/">Términos de uso</a></span></footer><dialog id="dialogoCierre" aria-labelledby="tCierre"><h2 id="tCierre">Cerrar caja sin terminar</h2>
+<p id="cierreTexto"></p><p>Las partidas realizadas y los importes se conservan. Esta caja ya no aparecerá en «Tienes una caja sin terminar». Las demás cajas no cambian.</p>
+<div class="acciones"><button type="button" id="cierreCancelar">Cancelar</button><button type="button" id="cierreConfirmar" class="primario">Cerrar sin terminar</button></div></dialog>
+<dialog id="dialogoCambio" aria-labelledby="tCambio"><h2 id="tCambio">Este reparto ya está empezado</h2>
 <p id="cambioTexto"></p><p>Si cambias este dato se crea un reparto nuevo. El reparto empezado se queda guardado en este equipo con sus marcas y puedes continuarlo después.</p>
 <div class="acciones"><button type="button" id="cambioMantener" class="primario">Seguir con el reparto empezado</button><button type="button" id="cambioNuevo">Crear reparto nuevo</button></div></dialog>
 </main>
