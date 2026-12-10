@@ -1,1 +1,32 @@
-(function(){"use strict";const v=["cotizaciones.json","cotizaciones-recientes.json"],l="fraccionador-datos-v1",d="fraccionador-app-";function u(a){const t=a;if(!t||typeof t!="object"||t.serie!=="SF60653"||!t.tasas||typeof t.tasas!="object")return!1;const e=Object.keys(t.tasas);if(!e.length)return!1;let c=e[0],i=e[0];for(const s of e){const n=t.tasas[s];if(!/^\d{4}-\d{2}-\d{2}$/.test(s)||typeof n!="string"||!/^\d+(\.\d+)?$/.test(n)||!(Number(n)>0))return!1;s<c&&(c=s),s>i&&(i=s)}return t.desde===c&&t.hasta===i}function p(a,t){return u(t)?!a||!u(a)?!0:t.hasta!==a.hasta?t.hasta>a.hasta:(t.actualizado??"")>=(a.actualizado??""):!1}var g=["AVISO-LEGAL.txt","assets/index-B9xFZO6N.js","assets/index-DJ0bukb-.css","fraccionador/index.html","index.html","manifest.webmanifest","marca.svg","terminos/index.html","toro.svg"];const o=self,r=d+"15pvjw9",h=new URL("./",o.location.href),w=a=>new URL(a,h).href,y=a=>a.href.startsWith(h.href)&&v.includes(a.pathname.slice(h.pathname.length));async function R(){try{const a=w("cotizaciones-recientes.json"),t=await caches.open(l),e=await t.match(a),c=await fetch(a,{cache:"no-cache"});if(!c.ok)return;const i=e?await e.clone().json().catch(()=>{}):void 0;p(i,await c.clone().json().catch(()=>null))&&await t.put(a,c)}catch{}}o.addEventListener("install",a=>{a.waitUntil(R()),a.waitUntil(caches.open(r).then(t=>t.addAll(g.map(e=>new Request(w(e),{cache:e.startsWith("assets/")?"default":"no-cache"})))))});const j="fraccionador-versiones";o.addEventListener("activate",a=>{a.waitUntil((async()=>{const t=await caches.open(j),e=await t.match("orden").then(n=>n==null?void 0:n.json()).catch(()=>{}),c=(await caches.keys()).filter(n=>n.startsWith(d)),s=[...(e??c).filter(n=>n!==r&&c.includes(n)),r].slice(-2);for(const n of c)s.includes(n)||await caches.delete(n);await t.put("orden",new Response(JSON.stringify(s),{headers:{"Content-Type":"application/json"}})),await o.clients.claim()})())}),o.addEventListener("message",a=>{var t;a.data==="SKIP_WAITING"&&o.skipWaiting(),a.data==="VERSION"&&((t=a.ports[0])==null||t.postMessage("15pvjw9"))});async function m(a){const t=new Headers(a.headers);return t.set("X-Fraccionador-Origen","copia-guardada"),new Response(await a.blob(),{status:200,headers:t})}async function A(a){const t=new URL(a.url),e=t.origin+t.pathname,c=await caches.open(l),i=await c.match(e);try{const s=await fetch(e,{cache:"no-cache"});if(s.ok){const n=await s.clone().json().catch(()=>null),f=i?await i.clone().json().catch(()=>{}):void 0;if(p(f,n))return await c.put(e,s.clone()),s}return i?m(i):s.ok?new Response("Historial inválido",{status:502}):s}catch{return i?m(i):new Response("Sin conexión y sin historial guardado",{status:503})}}o.addEventListener("fetch",a=>{const t=a.request;if(t.method!=="GET")return;const e=new URL(t.url);if(e.origin===o.location.origin){if(y(e)){a.respondWith(A(t));return}a.respondWith((async()=>{const c=await caches.open(r),i=e.origin+e.pathname+(e.pathname.endsWith("/")?"index.html":""),s=await c.match(i);if(s)return s;if(t.mode!=="navigate")for(const n of await caches.keys()){if(!n.startsWith(d)||n===r)continue;const f=await(await caches.open(n)).match(i);if(f)return f}return t.mode==="navigate"?fetch(t).catch(()=>Response.redirect(h.href,302)):fetch(t)})())}})})();
+// Service worker de transición de https://thoraal.github.io/ (FASE 05, preparado; NO publicado).
+//
+// Propósito único: retirar, de forma ordenada, el registro de service worker anterior que controla
+// la raíz del origen, para que el navegador vuelva a pedir las páginas a la red y muestre el sitio
+// publicado. Se publica en /sw.js solo con autorización expresa y en coordinación previa.
+//
+// Lo que hace:
+// - Al instalarse NO llama a skipWaiting(): queda en espera. Se activa cuando una página abierta lo
+//   pide (mensaje 'SKIP_WAITING', el mismo que usan las versiones anteriores en su «momento
+//   seguro», después de guardar su estado) o cuando ya no queda ninguna pestaña controlada.
+// - Al activarse, se da de baja (registration.unregister()). Las pestañas que sigan abiertas no se
+//   recargan desde aquí; la siguiente navegación o recarga ya va a la red.
+// - No tiene manejador de fetch: desde que se activa, todas las peticiones van a la red.
+//
+// Lo que NO hace, por diseño:
+// - No borra IndexedDB, localStorage, sessionStorage ni Cache Storage (incluidos los historiales
+//   guardados). No usa Clear-Site-Data.
+// - No llama a clients.claim(), no navega ni recarga pestañas, no muestra bloqueos ni avisos.
+// - No registra ningún service worker nuevo ni instala una aplicación (PWA).
+'use strict';
+
+self.addEventListener('install', () => {
+  // Sin skipWaiting(): una versión anterior abierta decide su propio momento seguro.
+});
+
+self.addEventListener('message', evento => {
+  if (evento.data === 'SKIP_WAITING') self.skipWaiting();
+});
+
+self.addEventListener('activate', evento => {
+  evento.waitUntil(self.registration.unregister());
+});

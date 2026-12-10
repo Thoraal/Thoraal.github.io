@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Macro VBA: consolidar hojas de un libro · THORAAL</title><meta name="description" content="Macro VBA gratuita y documentada que reúne las hojas de un libro de Excel en un libro nuevo, alinea columnas por encabezado y no modifica el original."><meta name="robots" content="index, follow"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F4F6FA" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0A1220" media="(prefers-color-scheme: dark)"><meta name="format-detection" content="telephone=no"><meta name="author" content="Alejandro Toral"><link rel="canonical" href="https://thoraal.github.io/herramientas/macro-consolidar-hojas/"><link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/herramientas/macro-consolidar-hojas/"><link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/tools/consolidate-sheets-macro/"><link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/herramientas/macro-consolidar-hojas/"><link rel="sitemap" type="application/xml" href="/sitemap.xml"><link rel="icon" href="/marca/toro.svg" type="image/svg+xml" media="(prefers-color-scheme: light)"><link rel="icon" href="/marca/toro-blanco.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)"><link rel="icon" href="/marca/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/marca/apple-touch-icon.png" sizes="180x180"><link rel="preload" href="/_astro/inter-latin-wght-normal.Dx4kXJAl.woff2" as="font" type="font/woff2" crossorigin><meta property="og:type" content="website"><meta property="og:site_name" content="THORAAL"><meta property="og:title" content="Macro VBA: consolidar hojas de un libro · THORAAL"><meta property="og:description" content="Macro VBA gratuita y documentada que reúne las hojas de un libro de Excel en un libro nuevo, alinea columnas por encabezado y no modifica el original."><meta property="og:url" content="https://thoraal.github.io/herramientas/macro-consolidar-hojas/"><meta property="og:locale" content="es_MX"><meta property="og:locale:alternate" content="en_US"><meta property="og:image" content="https://thoraal.github.io/social/thoraal-og-es.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="THORAAL · Software &amp; Automation. Tecnología que simplifica tu trabajo."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Macro VBA: consolidar hojas de un libro · THORAAL"><meta name="twitter:description" content="Macro VBA gratuita y documentada que reúne las hojas de un libro de Excel en un libro nuevo, alinea columnas por encabezado y no modifica el original."><meta name="twitter:image" content="https://thoraal.github.io/social/thoraal-og-es.png"><meta name="twitter:image:alt" content="THORAAL · Software &amp; Automation. Tecnología que simplifica tu trabajo."><!-- Aplica la apariencia guardada antes del primer pintado (solo lee la clave propia). --><script>
+      try {
+        var tema = localStorage.getItem('thoraal-tema');
+        if (tema === 'light' || tema === 'dark') document.documentElement.dataset.theme = tema;
+      } catch (e) {}
+    </script><meta http-equiv="content-security-policy" content="default-src 'self';img-src 'self' data:;font-src 'self';connect-src 'self';object-src 'none';base-uri 'self';form-action 'self';manifest-src 'self';worker-src 'none';frame-src 'none'; script-src 'self' 'sha256-ffvbdma943W2zKzV+x4XB9Od7wpRiR9Hd4O7+VleaSg=' 'sha256-J1yJTTR7sayyUVE1GxIbnhfCmd8bepGQaCQ65ay+qIU=' 'sha256-++MH3Zrb3KNPV+PSrSMy41DeBYNy7FTZ78zmoibu8Y8=' 'sha256-q7/72MY6oynfwFkNKgYvkXwWElExWnLefF05SljtcnU=' 'sha256-xIb/Pa7FUshAu4ihwjchYcQpyCI8eS8kt40GpOAYCz8=' 'sha256-1BvDVWLr3QCC20uHhUDi27eDFVJpk1uMQJGIWKUks2I=' 'sha256-kmZE/W8I1iuTnl1b3yqzv9/DQZenPngd3NjSKMQl7y0=' 'sha256-Y8t0ntteBwH+PqGKUyjWW3CAk+BNJKSoQc0xZ68FjhM=' 'sha256-0O7iB6zr9x0r6X6eWYITC9V5q+yWCGAoFvcysBGbY9Q='; style-src 'self' 'sha256-xE6GJxKnbHNzkOvKo2o3Q9zdBwtEkZC8OkGE1eMOoPg=' 'sha256-nz3YrTd+at0/bWr03tF1tYkH5HLXUY1m5ABU/0K7UyE=' 'sha256-lM7rR0BYLZtBVCwoTZm8Kd5r0MH1d6cygWeDH3+8B8Q=' 'sha256-LYymy6n0xGhMbKpeJ5msgpV71Rx3MAkCGi7ckGUS8Pg=' 'sha256-UsrcsJXDzi5ruL8CgBXua/7JxbFib341HkMXmpVPLIE=' 'sha256-P5zRhxzhx/8Tpv/qUTPc8eKMK4YnXNpEdT0cOof/h0I=' 'sha256-zsuVZXpz5d3AI38K+56dAntpTlc6eAPVI+2dCxb1KI8=' 'sha256-3yTWHhkVosbliKgxhIQgok1hal/GECSqbJcNr2bCu+k=' 'sha256-qF7RPfWWifCdhMHMQy3xvCaiOCLl7F8v/3AigeoXLss=' 'sha256-ilmxDztzfVamguO0ynCWuon5nQwKd0gRq7X/aVSuZ8g=' 'sha256-m73w7wOuZbnyYs25c4jFFTHUs02he1CVUGIAceg3w4I=' 'sha256-23GbzDLVBec0CU5nz3IWj6Do9pYw8L8LGpJZtryfpuM=' 'sha256-vL47FJnaf6IdFJ9Q0cX2XoLc4QHEy+8lOs3PIWni3p0=' 'sha256-jPwgcPXPfU5v7uQPBF9OQNxQZl8BBfa/26/Mg362Wec=' 'sha256-BcZIb5ElDk3hfC8sBcBR07kNfambug4EPTjKhaUgIbw=' 'sha256-/VglsPBtu1JlPd/m0bPXdP9xUrF2kM0RiJx4VqROC88=' 'sha256-k88Ppp/DBAd1L4zcSZzu1LSbzoSESn2VLC/hYb4OdvU=' 'sha256-76v0o7+7lHONrQ2JMO1TwmfrF9cC+3HITJXCPh95Ueo=' 'sha256-2qvMaiOYdin/MB5UDqIk4YkOYEZJU7FRvwqGRNQL/U4=';"><link rel="stylesheet" href="/_astro/BaseLayout.B6utknOx.css"><style>.page-title[data-astro-cid-75ysl5lo]{max-width:18ch;font-size:clamp(2.25rem,6vw,4rem)}
+.dl[data-astro-cid-o3kgm5jc]{align-content:start;gap:1rem;padding:clamp(1.125rem,2.4vw,1.5rem);display:grid}.dl[data-astro-cid-o3kgm5jc] .btn[data-astro-cid-o3kgm5jc]{justify-self:start}.dl-meta[data-astro-cid-o3kgm5jc]{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.75rem 1.25rem;margin:0;display:grid}.dl-meta[data-astro-cid-o3kgm5jc] div[data-astro-cid-o3kgm5jc]{min-width:0}.dl-meta[data-astro-cid-o3kgm5jc] dt[data-astro-cid-o3kgm5jc]{letter-spacing:.04em;text-transform:uppercase;color:var(--text-3);font-size:.75rem;font-weight:650}.dl-meta[data-astro-cid-o3kgm5jc] dd[data-astro-cid-o3kgm5jc]{color:var(--text);margin:.125rem 0 0;font-size:.9375rem}.dl-meta[data-astro-cid-o3kgm5jc] .hash[data-astro-cid-o3kgm5jc]{grid-column:1/-1}.dl-meta[data-astro-cid-o3kgm5jc] code[data-astro-cid-o3kgm5jc]{overflow-wrap:anywhere;word-break:break-all;font-size:.8125rem}.dl-note[data-astro-cid-o3kgm5jc]{margin:0}
+.band[data-astro-cid-3le7lev5]{border-radius:var(--radius-xl);color:#f4f6fa;box-shadow:var(--shadow-lg);isolation:isolate;background:#101b2d;grid-template-columns:minmax(0,1.4fr) auto;align-items:center;gap:2rem;padding:clamp(2rem,5vw,3.5rem);display:grid;position:relative;overflow:hidden}.band[data-astro-cid-3le7lev5]:after{content:"";aspect-ratio:1;z-index:-1;background:radial-gradient(closest-side,#2563eb59,#0000);width:60%;position:absolute;inset:-40% -10% auto auto}.band[data-astro-cid-3le7lev5] .h2[data-astro-cid-3le7lev5]{color:#fff;font-size:clamp(1.625rem,3.4vw,2.5rem)}.band-text[data-astro-cid-3le7lev5]{color:#c4cfdf;max-width:56ch;margin:1rem 0 0}.band-secondary[data-astro-cid-3le7lev5]{color:#fff;background:#ffffff14;border-color:#ffffff38}.band-secondary[data-astro-cid-3le7lev5]:hover{color:#fff;background:#ffffff24}@media (width<=799.98px){.band[data-astro-cid-3le7lev5]{grid-template-columns:minmax(0,1fr)}}
+.first[data-astro-cid-ycgmwz6e]{padding-top:0}.res-top[data-astro-cid-ycgmwz6e]{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start;gap:1.25rem;display:grid}.lang-link[data-astro-cid-ycgmwz6e]{margin-top:1rem}.res-h[data-astro-cid-ycgmwz6e]{margin-bottom:1.25rem;font-size:1.375rem}.res-cols[data-astro-cid-ycgmwz6e]{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:2rem 3rem;display:grid}.pasos[data-astro-cid-ycgmwz6e]{gap:.75rem;margin:0;padding-left:1.25rem;display:grid}.pasos[data-astro-cid-ycgmwz6e] li[data-astro-cid-ycgmwz6e]::marker{color:var(--accent);font-weight:700}.sheet[data-astro-cid-ycgmwz6e] table[data-astro-cid-ycgmwz6e]{min-width:720px}.sheet[data-astro-cid-ycgmwz6e] thead[data-astro-cid-ycgmwz6e] th[data-astro-cid-ycgmwz6e]{background:var(--brand-navy);color:#fff;text-transform:none;letter-spacing:0;font-size:.875rem}.sheet[data-astro-cid-ycgmwz6e] td[data-astro-cid-ycgmwz6e].origen{color:var(--accent);font-weight:650}.msgbox[data-astro-cid-ycgmwz6e]{border-radius:var(--radius-md);background:var(--surface);border:1px solid var(--border);align-items:flex-start;gap:.75rem;margin:1rem 0 0;padding:.875rem 1.125rem;font-size:.9375rem;display:flex}.msgbox[data-astro-cid-ycgmwz6e] .icon[data-astro-cid-ycgmwz6e]{width:20px;height:20px;color:var(--accent);flex:none;margin-top:.1em}.res-nota[data-astro-cid-ycgmwz6e]{margin:.75rem 0 0}.seg[data-astro-cid-ycgmwz6e]{margin:0;padding:0;list-style:none}.seg[data-astro-cid-ycgmwz6e] .notice[data-astro-cid-ycgmwz6e]{margin:0}.code-head[data-astro-cid-ycgmwz6e]{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem 1rem;display:flex}.code-head[data-astro-cid-ycgmwz6e] .h3[data-astro-cid-ycgmwz6e]{margin:0;font-size:1.375rem}.status[data-astro-cid-ycgmwz6e]{margin:.5rem 0}.status[data-astro-cid-ycgmwz6e].is-error{color:var(--danger)}.codigo[data-astro-cid-ycgmwz6e]{border-radius:var(--radius-md);border:1px solid var(--border);color:#dbe4f3;tab-size:4;background:#0d1626;max-height:520px;margin:0;padding:1.125rem 1.25rem;font-size:.8125rem;line-height:1.6;overflow:auto}.codigo[data-astro-cid-ycgmwz6e] code[data-astro-cid-ycgmwz6e]{font-size:inherit;white-space:pre}.codigo[data-astro-cid-ycgmwz6e]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.otro[data-astro-cid-ycgmwz6e]{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;display:flex}.otro[data-astro-cid-ycgmwz6e] .h3[data-astro-cid-ycgmwz6e]{margin:0;font-size:1.25rem}
+</style></head><body><a class="skip-link" href="#contenido">Saltar al contenido</a><header class="site-header" data-header data-astro-cid-nen7h5rs><div class="container header-inner" data-astro-cid-nen7h5rs><a class="brand" href="/" aria-label="THORAAL, ir al inicio" data-astro-cid-nen7h5rs><span class="logo logo-md" data-astro-cid-f7espo7c><img class="logo-mark only-light" src="/marca/toro.svg" width="24" height="30" alt="" decoding="async" data-astro-cid-f7espo7c><img class="logo-mark only-dark" src="/marca/toro-blanco.svg" width="24" height="30" alt="" decoding="async" data-astro-cid-f7espo7c><span class="logo-text" data-astro-cid-f7espo7c><span class="logo-word" data-astro-cid-f7espo7c>THORAAL</span></span></span></a><nav class="nav" id="menu-principal" aria-label="Navegación principal" data-menu data-astro-cid-nen7h5rs><ul class="nav-list" data-astro-cid-nen7h5rs><li data-astro-cid-nen7h5rs><a class="nav-link" href="/" data-astro-cid-nen7h5rs>Inicio</a></li><li data-astro-cid-nen7h5rs><a class="nav-link" href="/servicios/" data-astro-cid-nen7h5rs>Servicios</a></li><li data-astro-cid-nen7h5rs><a class="nav-link" href="/proyectos/" data-astro-cid-nen7h5rs>Proyectos</a></li><li data-astro-cid-nen7h5rs><a class="nav-link" href="/herramientas/" aria-current="page" data-astro-cid-nen7h5rs>Herramientas</a></li><li data-astro-cid-nen7h5rs><a class="nav-link" href="/sobre-mi/" data-astro-cid-nen7h5rs>Sobre mí</a></li><li data-astro-cid-nen7h5rs><a class="nav-link" href="/contacto/" data-astro-cid-nen7h5rs>Contacto</a></li></ul></nav><div class="header-tools" data-astro-cid-nen7h5rs><a class="tool-btn lang-btn" href="/en/tools/consolidate-sheets-macro/" hreflang="en" lang="en" data-lang-switch data-astro-cid-nen7h5rs><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span data-astro-cid-nen7h5rs>EN</span><span class="visually-hidden" data-astro-cid-nen7h5rs>: Read this page in English</span></a><button type="button" class="tool-btn theme-btn" data-theme-toggle data-label-dark="Cambiar a modo oscuro" data-label-light="Cambiar a modo claro" aria-label="Cambiar a modo oscuro" data-astro-cid-nen7h5rs><svg class="icon theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg><svg class="icon theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg></button><button type="button" class="tool-btn menu-btn" aria-controls="menu-principal" aria-expanded="false" data-menu-toggle data-label-open="Abrir menú" data-label-close="Cerrar menú" aria-label="Abrir menú" data-astro-cid-nen7h5rs><svg class="icon menu-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon menu-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div></header><script type="module">var e=document.documentElement,t=document.querySelector(`[data-theme-toggle]`),n=()=>{let t=e.dataset.theme;return t===`light`||t===`dark`?t:matchMedia(`(prefers-color-scheme: dark)`).matches?`dark`:`light`},r=()=>{if(!t)return;let e=n()===`dark`;t.setAttribute(`aria-label`,(e?t.dataset.labelLight:t.dataset.labelDark)??``),t.dataset.current=e?`dark`:`light`};t?.addEventListener(`click`,()=>{let t=n()===`dark`?`light`:`dark`;e.dataset.theme=t;try{localStorage.setItem(`thoraal-tema`,t)}catch{}r()}),matchMedia(`(prefers-color-scheme: dark)`).addEventListener(`change`,r),r();var i=document.querySelector(`[data-header]`),a=document.querySelector(`[data-menu-toggle]`),o=document.querySelector(`[data-menu]`),s=(e,t=!1)=>{i&&a&&(i.dataset.open=String(e),a.setAttribute(`aria-expanded`,String(e)),a.setAttribute(`aria-label`,(e?a.dataset.labelClose:a.dataset.labelOpen)??``),document.body.classList.toggle(`menu-open`,e),e?o?.querySelector(`a`)?.focus():t&&a.focus())};a?.addEventListener(`click`,()=>s(i?.dataset.open!==`true`)),o?.addEventListener(`click`,e=>{e.target.closest(`a`)&&s(!1)}),document.addEventListener(`keydown`,e=>{e.key===`Escape`&&i?.dataset.open===`true`&&s(!1,!0)}),matchMedia(`(min-width: 1080px)`).addEventListener(`change`,e=>{e.matches&&s(!1)});var c=document.querySelector(`[data-lang-switch]`);c&&(location.search||location.hash)&&(c.href=c.pathname+location.search+location.hash);</script><main id="contenido" tabindex="-1"><section class="page-hero" data-astro-cid-75ysl5lo><div class="container" data-astro-cid-75ysl5lo><p class="eyebrow rise" data-astro-cid-75ysl5lo>Recurso gratuito · VBA</p><h1 class="display page-title rise rise-2" data-astro-cid-75ysl5lo>Macro para consolidar hojas</h1><p class="lead rise rise-3" data-astro-cid-75ysl5lo>Reúne en una sola tabla las filas de todas las hojas de un libro, aunque sus columnas estén en distinto orden. El resultado se crea en un libro nuevo: el original no se toca.</p></div></section><section class="section-tight first" aria-label="Descargar macro (.bas)" data-astro-cid-ycgmwz6e><div class="container res-top" data-astro-cid-ycgmwz6e><div class="dl card" data-recurso="macro-consolidar-hojas.bas" data-astro-cid-o3kgm5jc><a class="btn btn-primary" href="/recursos/macro-consolidar-hojas.bas" download="macro-consolidar-hojas.bas" data-descarga data-astro-cid-o3kgm5jc><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar macro (.bas)</a><dl class="dl-meta" data-astro-cid-o3kgm5jc><div data-astro-cid-o3kgm5jc><dt data-astro-cid-o3kgm5jc>Archivo</dt><dd data-astro-cid-o3kgm5jc><code data-astro-cid-o3kgm5jc>macro-consolidar-hojas.bas</code></dd></div><div data-astro-cid-o3kgm5jc><dt data-astro-cid-o3kgm5jc>Formato</dt><dd data-astro-cid-o3kgm5jc>Módulo de VBA (.bas, texto)</dd></div><div data-astro-cid-o3kgm5jc><dt data-astro-cid-o3kgm5jc>Tamaño</dt><dd data-bytes="11500" data-astro-cid-o3kgm5jc>11.2 KB</dd></div><div class="hash" data-astro-cid-o3kgm5jc><dt data-astro-cid-o3kgm5jc>Huella SHA-256</dt><dd data-astro-cid-o3kgm5jc><code data-sha256 data-astro-cid-o3kgm5jc>51f6116f014ab3b2603a8fa853a955ca8871313a7763389d9b57643170d61b77</code></dd></div></dl><p class="small muted dl-note" data-astro-cid-o3kgm5jc>Es un archivo de texto: puedes leerlo completo antes de importarlo. Funciona en Excel para Windows y Mac con macros habilitadas.</p></div><div class="dl card" data-recurso="libro-ejemplo-consolidacion.xlsx" data-astro-cid-o3kgm5jc><a class="btn btn-secondary" href="/recursos/libro-ejemplo-consolidacion.xlsx" download="libro-ejemplo-consolidacion.xlsx" data-descarga data-astro-cid-o3kgm5jc><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar libro de ejemplo</a><dl class="dl-meta" data-astro-cid-o3kgm5jc><div data-astro-cid-o3kgm5jc><dt data-astro-cid-o3kgm5jc>Archivo</dt><dd data-astro-cid-o3kgm5jc><code data-astro-cid-o3kgm5jc>libro-ejemplo-consolidacion.xlsx</code></dd></div><div data-astro-cid-o3kgm5jc><dt data-astro-cid-o3kgm5jc>Formato</dt><dd data-astro-cid-o3kgm5jc>Libro de Excel (.xlsx), sin macros</dd></div><div data-astro-cid-o3kgm5jc><dt data-astro-cid-o3kgm5jc>Tamaño</dt><dd data-bytes="8480" data-astro-cid-o3kgm5jc>8.3 KB</dd></div><div class="hash" data-astro-cid-o3kgm5jc><dt data-astro-cid-o3kgm5jc>Huella SHA-256</dt><dd data-astro-cid-o3kgm5jc><code data-sha256 data-astro-cid-o3kgm5jc>cda6d4264b4ae7d55c489f791a35759db5671bbd41c7b98a53b07160e57d845b</code></dd></div></dl><p class="small muted dl-note" data-astro-cid-o3kgm5jc>Tres hojas ficticias con columnas en distinto orden, una hoja vacía y una de instrucciones.</p></div></div><div class="container lang-link" data-astro-cid-ycgmwz6e><a class="link-arrow" href="/en/tools/consolidate-sheets-macro/" hreflang="en" lang="en" data-astro-cid-ycgmwz6e>English version<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></section><section class="section-tight" aria-labelledby="m-hace" data-astro-cid-ycgmwz6e><div class="container res-cols" data-astro-cid-ycgmwz6e><div data-astro-cid-ycgmwz6e><h2 id="m-hace" class="h3 res-h" data-astro-cid-ycgmwz6e>Qué hace</h2><ul class="check-list" data-astro-cid-ycgmwz6e><li data-astro-cid-ycgmwz6e><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-astro-cid-ycgmwz6e>Toma la fila 1 de cada hoja como encabezado y alinea las columnas por nombre, sin distinguir mayúsculas.</span></li><li data-astro-cid-ycgmwz6e><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-astro-cid-ycgmwz6e>Agrega la columna «Hoja de origen» para saber de dónde viene cada fila.</span></li><li data-astro-cid-ycgmwz6e><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-astro-cid-ycgmwz6e>Omite las hojas excluidas (por defecto, «Instrucciones»), las hojas sin datos y las filas vacías.</span></li><li data-astro-cid-ycgmwz6e><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-astro-cid-ycgmwz6e>Conserva números, fechas y su formato, y muestra un resumen con las filas copiadas y las hojas omitidas.</span></li></ul></div><div data-astro-cid-ycgmwz6e><h2 class="h3 res-h" data-astro-cid-ycgmwz6e>Cómo usarla</h2><ol class="pasos" data-astro-cid-ycgmwz6e><li data-astro-cid-ycgmwz6e>Haz una copia de tu libro, o prueba primero con el libro de ejemplo.</li><li data-astro-cid-ycgmwz6e>Abre el libro y presiona Alt+F11 (en Mac: Fn+Opción+F11) para abrir el editor de VBA.</li><li data-astro-cid-ycgmwz6e>Elige Archivo › Importar archivo y selecciona el archivo .bas descargado.</li><li data-astro-cid-ycgmwz6e>Si lo necesitas, edita la constante HOJAS_EXCLUIDAS al inicio del módulo.</li><li data-astro-cid-ycgmwz6e>Vuelve a Excel, presiona Alt+F8, elige ConsolidarHojas y haz clic en Ejecutar.</li></ol></div></div></section><section class="section-tight section-alt" aria-labelledby="m-resultado" data-astro-cid-ycgmwz6e><div class="container" data-astro-cid-ycgmwz6e><h2 id="m-resultado" class="h3 res-h" data-astro-cid-ycgmwz6e>Resultado con el libro de ejemplo</h2><div class="table-wrap sheet" tabindex="0" role="region" aria-labelledby="m-resultado" data-astro-cid-ycgmwz6e><table class="data" data-astro-cid-ycgmwz6e><thead data-astro-cid-ycgmwz6e><tr data-astro-cid-ycgmwz6e><th scope="col" data-astro-cid-ycgmwz6e>Hoja de origen</th><th scope="col" data-astro-cid-ycgmwz6e>Fecha</th><th scope="col" data-astro-cid-ycgmwz6e>Folio</th><th scope="col" data-astro-cid-ycgmwz6e>Concepto</th><th scope="col" data-astro-cid-ycgmwz6e>Cantidad</th><th scope="col" data-astro-cid-ycgmwz6e>Importe</th><th scope="col" data-astro-cid-ycgmwz6e>Observaciones</th></tr></thead><tbody data-astro-cid-ycgmwz6e><tr data-astro-cid-ycgmwz6e><td class="origen" data-astro-cid-ycgmwz6e>Norte</td><td data-astro-cid-ycgmwz6e>03/11/2026</td><td data-astro-cid-ycgmwz6e>N-101</td><td data-astro-cid-ycgmwz6e>Papelería</td><td data-astro-cid-ycgmwz6e>1</td><td data-astro-cid-ycgmwz6e>$150.00</td><td data-astro-cid-ycgmwz6e></td></tr><tr data-astro-cid-ycgmwz6e><td class="origen" data-astro-cid-ycgmwz6e>Norte</td><td data-astro-cid-ycgmwz6e>07/11/2026</td><td data-astro-cid-ycgmwz6e>N-102</td><td data-astro-cid-ycgmwz6e>Mantenimiento</td><td data-astro-cid-ycgmwz6e>4</td><td data-astro-cid-ycgmwz6e>$237.50</td><td data-astro-cid-ycgmwz6e></td></tr><tr data-astro-cid-ycgmwz6e><td class="origen" data-astro-cid-ycgmwz6e>Centro</td><td data-astro-cid-ycgmwz6e>04/11/2026</td><td data-astro-cid-ycgmwz6e>C-101</td><td data-astro-cid-ycgmwz6e>Mantenimiento</td><td data-astro-cid-ycgmwz6e>2</td><td data-astro-cid-ycgmwz6e>$190.00</td><td data-astro-cid-ycgmwz6e></td></tr><tr data-astro-cid-ycgmwz6e><td class="origen" data-astro-cid-ycgmwz6e>Sur</td><td data-astro-cid-ycgmwz6e>05/11/2026</td><td data-astro-cid-ycgmwz6e>S-101</td><td data-astro-cid-ycgmwz6e>Servicio de limpieza</td><td data-astro-cid-ycgmwz6e>3</td><td data-astro-cid-ycgmwz6e>$230.00</td><td data-astro-cid-ycgmwz6e>Revisar factura</td></tr><tr data-astro-cid-ycgmwz6e><td class="origen" data-astro-cid-ycgmwz6e>Sur</td><td data-astro-cid-ycgmwz6e>09/11/2026</td><td data-astro-cid-ycgmwz6e>S-102</td><td data-astro-cid-ycgmwz6e>Material de oficina</td><td data-astro-cid-ycgmwz6e>6</td><td data-astro-cid-ycgmwz6e>$317.50</td><td data-astro-cid-ycgmwz6e></td></tr></tbody></table></div><p class="msgbox" data-astro-cid-ycgmwz6e><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H9.5L5 21v-4h-.5A.5.5 0 0 1 4 16.5z"/></svg><span data-astro-cid-ycgmwz6e>Listo: se consolidaron 18 filas de 3 hojas: Norte (6), Centro (6), Sur (6). Hojas omitidas: Instrucciones (excluida), Vacía (sin datos).</span></p><p class="small muted res-nota" data-astro-cid-ycgmwz6e>Primeras filas del libro nuevo. La hoja Sur tiene las columnas en otro orden y una columna adicional; la macro las alinea y deja vacía la columna Observaciones en las demás hojas.</p></div></section><section class="section-tight" aria-labelledby="m-seg" data-astro-cid-ycgmwz6e><div class="container" data-astro-cid-ycgmwz6e><h2 id="m-seg" class="h3 res-h" data-astro-cid-ycgmwz6e>Seguridad</h2><ul class="grid grid-2 seg" role="list" data-astro-cid-ycgmwz6e><li class="notice" data-astro-cid-ycgmwz6e><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 3l7.5 3v6c0 4.6-3.1 7.7-7.5 9.2C7.6 19.7 4.5 16.6 4.5 12V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-astro-cid-ycgmwz6e>Solo lee el libro original: no modifica, mueve ni elimina hojas o celdas.</span></li><li class="notice" data-astro-cid-ycgmwz6e><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 3l7.5 3v6c0 4.6-3.1 7.7-7.5 9.2C7.6 19.7 4.5 16.6 4.5 12V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-astro-cid-ycgmwz6e>Crea el resultado en un libro nuevo sin guardar; tú decides si guardarlo.</span></li><li class="notice" data-astro-cid-ycgmwz6e><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 3l7.5 3v6c0 4.6-3.1 7.7-7.5 9.2C7.6 19.7 4.5 16.6 4.5 12V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-astro-cid-ycgmwz6e>No usa internet, archivos externos, otros programas ni ejecución automática al abrir.</span></li><li class="notice" data-astro-cid-ycgmwz6e><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 3l7.5 3v6c0 4.6-3.1 7.7-7.5 9.2C7.6 19.7 4.5 16.6 4.5 12V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-astro-cid-ycgmwz6e>El código completo está abajo y cada parte está documentada.</span></li></ul></div></section><section class="section-tight section-alt" aria-labelledby="m-codigo" data-astro-cid-ycgmwz6e><div class="container" data-astro-cid-ycgmwz6e><div class="code-head" data-astro-cid-ycgmwz6e><h2 id="m-codigo" class="h3" data-astro-cid-ycgmwz6e>Código completo <span class="muted small" data-astro-cid-ycgmwz6e>· 276 líneas</span></h2><button type="button" class="btn btn-secondary" data-copiar-codigo data-ok="Código copiado al portapapeles." data-error="No se pudo copiar. Selecciona el código manualmente." data-astro-cid-ycgmwz6e><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2h-7.5a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></svg>Copiar código</button></div><p class="status" role="status" aria-live="polite" data-estado-copia data-astro-cid-ycgmwz6e></p><pre class="codigo" tabindex="0" aria-labelledby="m-codigo" data-astro-cid-ycgmwz6e><code data-codigo data-astro-cid-ycgmwz6e>Attribute VB_Name = &quot;ConsolidarHojas&quot;
+&#39;==============================================================================
+&#39; Consolidar hojas de un libro en un libro nuevo
+&#39; THORAAL - Software &amp; Automation (Alejandro Toral) - versión 1.0 (2026-12)
+&#39;------------------------------------------------------------------------------
+&#39; QUÉ HACE
+&#39;   Copia las filas de todas las hojas del libro activo a una sola tabla, en un libro NUEVO.
+&#39;   Alinea las columnas por su encabezado (fila 1), aunque estén en distinto orden.
+&#39;
+&#39; CÓMO USARLA
+&#39;   1. Abre tu libro y presiona Alt+F11 para abrir el editor de VBA.
+&#39;   2. Elige Archivo &gt; Importar archivo y selecciona este archivo .bas.
+&#39;   3. Si lo necesitas, edita HOJAS_EXCLUIDAS (nombres separados por punto y coma).
+&#39;   4. Vuelve a Excel, presiona Alt+F8 y ejecuta ConsolidarHojas.
+&#39;
+&#39; REGLAS
+&#39;   - La fila 1 de cada hoja se toma como encabezado; los datos empiezan en la fila 2.
+&#39;   - Los encabezados se comparan sin distinguir mayúsculas ni espacios al inicio o final.
+&#39;   - Una columna que solo existe en algunas hojas queda vacía en las demás.
+&#39;   - Se omiten las hojas excluidas, las hojas sin datos y las filas totalmente vacías.
+&#39;   - Se agrega la columna «Hoja de origen» para saber de dónde viene cada fila.
+&#39;
+&#39; SEGURIDAD
+&#39;   - Solo LEE el libro original: no modifica, mueve ni elimina sus hojas o celdas.
+&#39;   - El resultado se crea en un libro nuevo sin guardar; tú decides si guardarlo.
+&#39;   - No usa archivos externos, internet, otros programas ni ejecución automática.
+&#39;
+&#39; USO
+&#39;   Recurso gratuito de ejemplo. Puedes usarlo y adaptarlo para tu trabajo.
+&#39;   Se entrega tal cual, sin garantía: pruébalo primero con una copia de tu libro.
+&#39;==============================================================================
+Option Explicit
+
+&#39; Hojas que no se consolidan, separadas por punto y coma. Ejemplo: &quot;Instrucciones;Resumen&quot;
+Private Const HOJAS_EXCLUIDAS As String = &quot;Instrucciones&quot;
+
+&#39; Nombre de la columna que indica la hoja de procedencia de cada fila.
+Private Const COLUMNA_ORIGEN As String = &quot;Hoja de origen&quot;
+
+&#39; Nombre de la hoja con el resultado en el libro nuevo.
+Private Const NOMBRE_RESULTADO As String = &quot;Consolidado&quot;
+
+&#39; Formato para las columnas que contienen fechas.
+Private Const FORMATO_FECHA As String = &quot;dd/mm/yyyy&quot;
+
+Private Const TITULO_MENSAJE As String = &quot;Consolidar hojas&quot;
+
+&#39;------------------------------------------------------------------------------
+&#39; Macro para ejecutar desde Excel (Alt+F8). Muestra un resumen al terminar.
+&#39;------------------------------------------------------------------------------
+Public Sub ConsolidarHojas()
+    Dim resumen As String
+    Dim resultado As Workbook
+
+    If ActiveWorkbook Is Nothing Then
+        MsgBox &quot;Abre primero el libro que quieres consolidar.&quot;, vbExclamation, TITULO_MENSAJE
+        Exit Sub
+    End If
+
+    Application.ScreenUpdating = False
+    On Error GoTo Fallo
+    Set resultado = ConsolidarLibro(ActiveWorkbook, resumen)
+    Application.ScreenUpdating = True
+
+    If resultado Is Nothing Then
+        MsgBox resumen, vbExclamation, TITULO_MENSAJE
+    Else
+        MsgBox resumen, vbInformation, TITULO_MENSAJE
+    End If
+    Exit Sub
+
+Fallo:
+    Application.ScreenUpdating = True
+    MsgBox &quot;No se pudo completar la consolidación. El libro original no se modificó.&quot; &amp; vbCrLf &amp; Err.Description, vbCritical, TITULO_MENSAJE
+End Sub
+
+&#39;------------------------------------------------------------------------------
+&#39; Consolida las hojas de «origen» en un libro nuevo y lo devuelve.
+&#39; Devuelve Nothing si no hay datos. «resumen» recibe el texto para el usuario.
+&#39;------------------------------------------------------------------------------
+Public Function ConsolidarLibro(ByVal origen As Workbook, ByRef resumen As String) As Workbook
+    Dim hoja As Worksheet
+    Dim datos() As Variant          &#39; valores de una hoja (solo lectura)
+    Dim hojas As New Collection     &#39; hojas que se consolidan
+    Dim mapas As New Collection     &#39; por hoja: columna de origen -&gt; columna de destino
+    Dim claves As New Collection    &#39; encabezado normalizado -&gt; número de columna
+    Dim nombres() As String         &#39; encabezados del resultado
+    Dim formatos() As String        &#39; formato numérico de cada columna (tomado de la primera hoja donde aparece)
+    Dim totalColumnas As Long
+    Dim totalFilas As Long
+    Dim omitidas As String
+    Dim detalle As String
+    Dim i As Long, f As Long, c As Long, k As Long
+
+    ReDim nombres(1 To 1)
+    ReDim formatos(1 To 1)
+    totalColumnas = 1
+    nombres(1) = COLUMNA_ORIGEN
+    claves.Add 1, Clave(COLUMNA_ORIGEN)
+
+    &#39; 1) Leer encabezados y armar la lista de columnas del resultado.
+    For Each hoja In origen.Worksheets
+        If EstaExcluida(hoja.Name) Then
+            omitidas = Agregar(omitidas, hoja.Name &amp; &quot; (excluida)&quot;)
+        ElseIf Not LeerHoja(hoja, datos) Then
+            omitidas = Agregar(omitidas, hoja.Name &amp; &quot; (sin datos)&quot;)
+        Else
+            Dim mapa() As Long
+            Dim usadas As New Collection
+            ReDim mapa(1 To UBound(datos, 2))
+            Set usadas = New Collection
+            For c = 1 To UBound(datos, 2)
+                Dim encabezado As String
+                encabezado = Trim$(CStr(datos(1, c)))
+                If Len(encabezado) = 0 Then encabezado = &quot;Columna &quot; &amp; c
+                encabezado = NombreUnico(usadas, encabezado)
+                k = Buscar(claves, Clave(encabezado))
+                If k = 0 Then
+                    totalColumnas = totalColumnas + 1
+                    ReDim Preserve nombres(1 To totalColumnas)
+                    ReDim Preserve formatos(1 To totalColumnas)
+                    nombres(totalColumnas) = encabezado
+                    formatos(totalColumnas) = CStr(hoja.Cells(2, c).NumberFormat)
+                    claves.Add totalColumnas, Clave(encabezado)
+                    k = totalColumnas
+                End If
+                mapa(c) = k
+            Next c
+            hojas.Add hoja
+            mapas.Add mapa
+            totalFilas = totalFilas + FilasConDatos(datos)
+        End If
+    Next hoja
+
+    If hojas.Count = 0 Then
+        resumen = &quot;No se encontraron datos para consolidar.&quot;
+        If Len(omitidas) &gt; 0 Then resumen = resumen &amp; vbCrLf &amp; &quot;Hojas omitidas: &quot; &amp; omitidas
+        Set ConsolidarLibro = Nothing
+        Exit Function
+    End If
+
+    &#39; 2) Copiar los valores a una matriz en memoria.
+    Dim salida() As Variant
+    Dim esFecha() As Boolean
+    Dim fila As Long, filasHoja As Long
+    ReDim salida(1 To totalFilas + 1, 1 To totalColumnas)
+    ReDim esFecha(1 To totalColumnas)
+    For c = 1 To totalColumnas
+        salida(1, c) = nombres(c)
+    Next c
+    fila = 1
+
+    For i = 1 To hojas.Count
+        Set hoja = hojas(i)
+        LeerHoja hoja, datos
+        mapa = mapas(i)
+        filasHoja = 0
+        For f = 2 To UBound(datos, 1)
+            If Not FilaVacia(datos, f) Then
+                fila = fila + 1
+                filasHoja = filasHoja + 1
+                salida(fila, 1) = hoja.Name
+                For c = 1 To UBound(datos, 2)
+                    salida(fila, mapa(c)) = datos(f, c)
+                    If VarType(datos(f, c)) = vbDate Then esFecha(mapa(c)) = True
+                Next c
+            End If
+        Next f
+        detalle = Agregar(detalle, hoja.Name &amp; &quot; (&quot; &amp; filasHoja &amp; &quot;)&quot;)
+    Next i
+
+    &#39; 3) Escribir el resultado en un libro nuevo, de una sola vez.
+    Dim libro As Workbook
+    Dim destino As Worksheet
+    Set libro = Workbooks.Add(xlWBATWorksheet)
+    Set destino = libro.Worksheets(1)
+    destino.Name = NOMBRE_RESULTADO
+    destino.Range(&quot;A1&quot;).Resize(totalFilas + 1, totalColumnas).Value = salida
+    For c = 2 To totalColumnas
+        With destino.Range(destino.Cells(2, c), destino.Cells(totalFilas + 1, c))
+            If esFecha(c) Then
+                .NumberFormat = FORMATO_FECHA
+            ElseIf Len(formatos(c)) &gt; 0 And formatos(c) &lt;&gt; &quot;General&quot; Then
+                .NumberFormat = formatos(c)
+            End If
+        End With
+    Next c
+    destino.Rows(1).Font.Bold = True
+    destino.Range(&quot;A1&quot;).Resize(1, totalColumnas).EntireColumn.AutoFit
+
+    resumen = &quot;Listo: se consolidaron &quot; &amp; totalFilas &amp; &quot; filas de &quot; &amp; hojas.Count &amp; &quot; hojas: &quot; &amp; detalle &amp; &quot;.&quot; &amp; vbCrLf
+    If Len(omitidas) &gt; 0 Then resumen = resumen &amp; &quot;Hojas omitidas: &quot; &amp; omitidas &amp; &quot;.&quot; &amp; vbCrLf
+    resumen = resumen &amp; &quot;El libro original no se modificó. El resultado está en un libro nuevo sin guardar.&quot;
+    Set ConsolidarLibro = libro
+End Function
+
+&#39;------------------------------------------------------------------------------
+&#39; Funciones auxiliares
+&#39;------------------------------------------------------------------------------
+
+&#39; Lee la hoja desde A1 hasta la última celda usada. Devuelve False si no hay filas de datos.
+Private Function LeerHoja(ByVal hoja As Worksheet, ByRef datos() As Variant) As Boolean
+    Dim usado As Range
+    Dim ultimaFila As Long, ultimaColumna As Long
+    Set usado = hoja.UsedRange
+    ultimaFila = usado.Row + usado.Rows.Count - 1
+    ultimaColumna = usado.Column + usado.Columns.Count - 1
+    If ultimaFila &lt; 2 Then Exit Function
+    If ultimaColumna &lt; 2 Then ultimaColumna = 2
+    datos = hoja.Range(hoja.Cells(1, 1), hoja.Cells(ultimaFila, ultimaColumna)).Value
+    LeerHoja = (FilasConDatos(datos) &gt; 0)
+End Function
+
+Private Function FilasConDatos(ByRef datos() As Variant) As Long
+    Dim f As Long
+    For f = 2 To UBound(datos, 1)
+        If Not FilaVacia(datos, f) Then FilasConDatos = FilasConDatos + 1
+    Next f
+End Function
+
+Private Function FilaVacia(ByRef datos() As Variant, ByVal f As Long) As Boolean
+    Dim c As Long
+    For c = 1 To UBound(datos, 2)
+        If Not IsEmpty(datos(f, c)) Then
+            If Len(Trim$(CStr(datos(f, c)))) &gt; 0 Then Exit Function
+        End If
+    Next c
+    FilaVacia = True
+End Function
+
+Private Function EstaExcluida(ByVal nombre As String) As Boolean
+    Dim partes() As String
+    Dim i As Long
+    partes = Split(HOJAS_EXCLUIDAS, &quot;;&quot;)
+    For i = LBound(partes) To UBound(partes)
+        If Clave(partes(i)) = Clave(nombre) And Len(Trim$(partes(i))) &gt; 0 Then
+            EstaExcluida = True
+            Exit Function
+        End If
+    Next i
+End Function
+
+&#39; Evita encabezados repetidos dentro de una misma hoja: «Importe», «Importe (2)»...
+Private Function NombreUnico(ByVal usadas As Collection, ByVal texto As String) As String
+    Dim candidato As String
+    Dim n As Long
+    candidato = texto
+    n = 1
+    Do While Buscar(usadas, Clave(candidato)) &lt;&gt; 0
+        n = n + 1
+        candidato = texto &amp; &quot; (&quot; &amp; n &amp; &quot;)&quot;
+    Loop
+    usadas.Add 1, Clave(candidato)
+    NombreUnico = candidato
+End Function
+
+&#39; Devuelve el valor guardado en la colección con esa clave, o 0 si no existe.
+Private Function Buscar(ByVal coleccion As Collection, ByVal llave As String) As Long
+    On Error Resume Next
+    Buscar = coleccion(llave)
+    If Err.Number &lt;&gt; 0 Then Buscar = 0
+    Err.Clear
+End Function
+
+Private Function Clave(ByVal texto As String) As String
+    Clave = &quot;k_&quot; &amp; LCase$(Trim$(texto))
+End Function
+
+Private Function Agregar(ByVal lista As String, ByVal elemento As String) As String
+    If Len(lista) = 0 Then
+        Agregar = elemento
+    Else
+        Agregar = lista &amp; &quot;, &quot; &amp; elemento
+    End If
+End Function
+</code></pre><p class="small muted res-nota" data-astro-cid-ycgmwz6e>Probado con el libro de ejemplo y con casos límite (encabezados repetidos o vacíos, hojas sin datos, filas vacías); en cada prueba se comparó el libro original antes y después.</p><p class="small muted" data-astro-cid-ycgmwz6e>Se entrega tal cual y sin garantía. Pruébala primero con una copia de tu libro.</p></div></section><section class="section-tight" aria-labelledby="m-otros" data-astro-cid-ycgmwz6e><div class="container otro" data-astro-cid-ycgmwz6e><h2 id="m-otros" class="h3" data-astro-cid-ycgmwz6e>Otro recurso gratuito</h2><a class="btn btn-secondary" href="/herramientas/plantilla-control-de-proyectos/" data-astro-cid-ycgmwz6e><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M3 15h18M9.5 4v16"/></svg>Plantilla de control de proyectos</a></div></section><section class="section-tight" aria-labelledby="banda-contacto" data-astro-cid-3le7lev5><div class="container" data-astro-cid-3le7lev5><div class="band" data-astro-cid-3le7lev5><div class="band-copy" data-astro-cid-3le7lev5><h2 id="banda-contacto" class="h2" data-astro-cid-3le7lev5>¿Tienes una tarea que podría hacerse sola?</h2><p class="band-text" data-astro-cid-3le7lev5>Cuéntame qué proceso quieres simplificar. Conversemos sobre automatización, herramientas en Excel o software a la medida.</p></div><div class="btn-row" data-astro-cid-3le7lev5><a class="btn btn-primary" href="/contacto/" data-astro-cid-3le7lev5><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H9.5L5 21v-4h-.5A.5.5 0 0 1 4 16.5z"/></svg>Preparar una solicitud</a><a class="btn band-secondary" href="/servicios/" data-astro-cid-3le7lev5>Ver servicios</a></div></div></div></section></main><footer class="site-footer" data-astro-cid-jo6i4kqk><div class="container" data-astro-cid-jo6i4kqk><div class="footer-grid" data-astro-cid-jo6i4kqk><div class="footer-brand" data-astro-cid-jo6i4kqk><span class="logo logo-md" data-astro-cid-f7espo7c><img class="logo-mark only-light" src="/marca/toro.svg" width="24" height="30" alt="" decoding="async" data-astro-cid-f7espo7c><img class="logo-mark only-dark" src="/marca/toro-blanco.svg" width="24" height="30" alt="" decoding="async" data-astro-cid-f7espo7c><span class="logo-text" data-astro-cid-f7espo7c><span class="logo-word" data-astro-cid-f7espo7c>THORAAL</span><span class="logo-sub" data-astro-cid-f7espo7c>Software &amp; Automation</span></span></span><p class="footer-tagline" data-astro-cid-jo6i4kqk>Tecnología que simplifica tu trabajo.</p><p class="footer-meta" data-astro-cid-jo6i4kqk><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 21s7-6.1 7-11.4A7 7 0 0 0 5 9.6C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.6" r="2.5"/></svg><span data-astro-cid-jo6i4kqk>Alejandro Toral · Cancún, México</span></p></div><nav class="footer-col" aria-labelledby="pie-nav" data-astro-cid-jo6i4kqk><h2 id="pie-nav" class="footer-title" data-astro-cid-jo6i4kqk>Navegación</h2><ul data-astro-cid-jo6i4kqk><li data-astro-cid-jo6i4kqk><a href="/" data-astro-cid-jo6i4kqk>Inicio</a></li><li data-astro-cid-jo6i4kqk><a href="/servicios/" data-astro-cid-jo6i4kqk>Servicios</a></li><li data-astro-cid-jo6i4kqk><a href="/proyectos/" data-astro-cid-jo6i4kqk>Proyectos</a></li><li data-astro-cid-jo6i4kqk><a href="/herramientas/" data-astro-cid-jo6i4kqk>Herramientas</a></li><li data-astro-cid-jo6i4kqk><a href="/sobre-mi/" data-astro-cid-jo6i4kqk>Sobre mí</a></li></ul></nav><nav class="footer-col" aria-labelledby="pie-contacto" data-astro-cid-jo6i4kqk><h2 id="pie-contacto" class="footer-title" data-astro-cid-jo6i4kqk>Contacto</h2><ul data-astro-cid-jo6i4kqk><li data-astro-cid-jo6i4kqk><a href="/contacto/" data-astro-cid-jo6i4kqk>Preparar una solicitud</a></li><li data-astro-cid-jo6i4kqk><a href="https://github.com/Thoraal" target="_blank" rel="noopener noreferrer" class="ext" data-astro-cid-jo6i4kqk>Perfil en GitHub<svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="visually-hidden" data-astro-cid-jo6i4kqk>(abre en una pestaña nueva)</span></a></li></ul></nav><nav class="footer-col" aria-labelledby="pie-legal" data-astro-cid-jo6i4kqk><h2 id="pie-legal" class="footer-title" data-astro-cid-jo6i4kqk>Legal</h2><ul data-astro-cid-jo6i4kqk><li data-astro-cid-jo6i4kqk><a href="/aviso-legal/" data-astro-cid-jo6i4kqk>Aviso legal</a></li><li data-astro-cid-jo6i4kqk><a href="/privacidad/" data-astro-cid-jo6i4kqk>Privacidad</a></li></ul></nav></div><div class="footer-bottom" data-astro-cid-jo6i4kqk><p data-astro-cid-jo6i4kqk>© 2026 Alejandro Toral · THORAAL — Software &amp; Automation. Contenido del sitio por Alejandro Toral.</p></div></div></footer></body></html><script type="module">var e=document.querySelector(`[data-copiar-codigo]`),t=document.querySelector(`[data-estado-copia]`),n=document.querySelector(`[data-codigo]`);e?.addEventListener(`click`,async()=>{if(t&&n)try{await navigator.clipboard.writeText(n.textContent??``),t.textContent=e.dataset.ok??``,t.classList.remove(`is-error`)}catch{t.textContent=e.dataset.error??``,t.classList.add(`is-error`)}});</script>

@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://thoraal.github.io/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/"/>
+  </url>
+  <url>
+    <loc>https://thoraal.github.io/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/"/>
+  </url>
+  <url>
+    <loc>https://thoraal.github.io/servicios/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/servicios/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/servicios/"/>
+  </url>
+  <url>
+    <loc>https://thoraal.github.io/en/services/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/servicios/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/servicios/"/>
+  </url>
+  <url>
+    <loc>https://thoraal.github.io/proyectos/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/proyectos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/proyectos/"/>
+  </url>
+  <url>
+    <loc>https://thoraal.github.io/en/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/proyectos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/proyectos/"/>
+  </url>
+  <url>
+    <loc>https://thoraal.github.io/demo/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/demo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/demo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/demo/"/>
+  </url>
+  <url>
+    <loc>https://thoraal.github.io/en/demo/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/demo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/demo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/demo/"/>
+  </url>
+  <url>
+    <loc>https://thoraal.github.io/proyectos/fraccionador/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/proyectos/fraccionador/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/projects/fraccionador/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/proyectos/fraccionador/"/>
+  </url>
+  <url>
+    <loc>https://thoraal.github.io/en/projects/fraccionador/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/proyectos/fraccionador/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/projects/fraccionador/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/proyectos/fraccionador/"/>
+  </url>
+  <url>
+    <loc>https://thoraal.github.io/herramientas/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/herramientas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/tools/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/herramientas/"/>
+  </url>
+  <url>
+    <loc>https://thoraal.github.io/en/tools/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/herramientas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/tools/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/herramientas/"/>
+  </url>
+  <url>
+    <loc>https://thoraal.github.io/herramientas/limpiador-de-tablas/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/herramientas/limpiador-de-tablas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/tools/table-cleaner/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/herramientas/limpiador-de-tablas/"/>
+  </url>
+  <url>
+    <loc>https://thoraal.github.io/en/tools/table-cleaner/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/herramientas/limpiador-de-tablas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/tools/table-cleaner/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/herramientas/limpiador-de-tablas/"/>
+  </url>
+  <url>
+    <loc>https://thoraal.github.io/herramientas/calculadora-de-ahorro/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/herramientas/calculadora-de-ahorro/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/tools/time-savings-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/herramientas/calculadora-de-ahorro/"/>
+  </url>
+  <url>
+    <loc>https://thoraal.github.io/en/tools/time-savings-calculator/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/herramientas/calculadora-de-ahorro/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/tools/time-savings-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/herramientas/calculadora-de-ahorro/"/>
+  </url>
+  <url>
+    <loc>https://thoraal.github.io/herramientas/plantilla-control-de-proyectos/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/herramientas/plantilla-control-de-proyectos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/tools/project-tracker-template/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/herramientas/plantilla-control-de-proyectos/"/>
+  </url>
+  <url>
+    <loc>https://thoraal.github.io/en/tools/project-tracker-template/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/herramientas/plantilla-control-de-proyectos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/tools/project-tracker-template/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/herramientas/plantilla-control-de-proyectos/"/>
+  </url>
+  <url>
+    <loc>https://thoraal.github.io/herramientas/macro-consolidar-hojas/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/herramientas/macro-consolidar-hojas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/tools/consolidate-sheets-macro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/herramientas/macro-consolidar-hojas/"/>
+  </url>
+  <url>
+    <loc>https://thoraal.github.io/en/tools/consolidate-sheets-macro/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/herramientas/macro-consolidar-hojas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/tools/consolidate-sheets-macro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/herramientas/macro-consolidar-hojas/"/>
+  </url>
+  <url>
+    <loc>https://thoraal.github.io/sobre-mi/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/sobre-mi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/sobre-mi/"/>
+  </url>
+  <url>
+    <loc>https://thoraal.github.io/en/about/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/sobre-mi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/sobre-mi/"/>
+  </url>
+  <url>
+    <loc>https://thoraal.github.io/contacto/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/contacto/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/contacto/"/>
+  </url>
+  <url>
+    <loc>https://thoraal.github.io/en/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/contacto/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/contacto/"/>
+  </url>
+  <url>
+    <loc>https://thoraal.github.io/aviso-legal/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/legal-notice/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/aviso-legal/"/>
+  </url>
+  <url>
+    <loc>https://thoraal.github.io/en/legal-notice/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/aviso-legal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/legal-notice/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/aviso-legal/"/>
+  </url>
+  <url>
+    <loc>https://thoraal.github.io/privacidad/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/privacidad/"/>
+  </url>
+  <url>
+    <loc>https://thoraal.github.io/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/privacidad/"/>
+  </url>
+</urlset>

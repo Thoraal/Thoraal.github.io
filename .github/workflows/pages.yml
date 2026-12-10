@@ -1,0 +1,131 @@
+# Despliegue de GitHub Pages para Thoraal/Thoraal.github.io: dominio principal https://thoraal.github.io.
+# Variante de migracion/distribucion/pages.yml (respaldo thoraal-dev.github.io) para la raíz que hoy
+# ocupa el Fraccionador. Mismas barreras; la única diferencia es que exige el service worker de
+# transición en /sw.js (retira el registro anterior sin borrar datos) y solo admite el aviso neutral
+# en /fraccionador/ y /terminos/, ambos con la huella exacta de los archivos versionados.
+#
+# Se versiona en el repositorio privado Thoraal/thoraal-portfolio (migracion/distribucion/pages-principal.yml)
+# y publicar.mjs lo copia sin cambios a .github/workflows/pages.yml de la distribución pública en
+# cada publicación autorizada. No lo edites en el repositorio público: la siguiente publicación lo
+# reemplaza (y si difiere, la verificación lo detecta porque no está en el manifiesto).
+#
+# Requiere «Settings › Pages › Source: GitHub Actions». Nunca se ejecuta solo: no tiene push ni
+# schedule. Despliega únicamente si:
+#   1. el titular lo lanza a mano sobre main con la frase exacta;
+#   2. el último commit es una publicación del portafolio (trailer Origen-portafolio) y cada archivo
+#      coincide con el manifiesto SHA-256 registrado en ese mismo commit;
+#   3. el titular aprueba el entorno github-pages (revisor obligatorio; GitHub Free lo ofrece en
+#      repositorios públicos).
+# No se publica la aplicación anterior: ni su manifiesto PWA, ni sus datos, ni sus scripts.
+# Después FALLA si el dominio no sirve exactamente los archivos del manifiesto.
+name: Desplegar portafolio en GitHub Pages
+on:
+  workflow_dispatch:
+    inputs:
+      confirmacion:
+        description: 'Escribe exactamente: DESPLEGAR PORTAL THORAAL EN THORAAL.GITHUB.IO'
+        required: true
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+env:
+  URL_SITIO: https://thoraal.github.io
+  # Huellas SHA-256 de migracion/sw-transicion.js y migracion/aviso-transicion/index.html.
+  SW_TRANSICION_SHA256: 4c9c22d0df44311df706eb2846a6fd69c00045696c728f847895f6a3c713cf22
+  AVISO_SHA256: d2465939a447fcab3fc7ca3c21b04ddeef59a19709582142aef74c10e48bcb0e
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verificar autorización y distribución
+        env:
+          CONFIRMACION: ${{ inputs.confirmacion }}
+        run: |
+          set -euo pipefail
+          fallo() { echo "::error title=No se despliega::$1"; exit 1; }
+          [ "$GITHUB_REF" = refs/heads/main ] || fallo "solo se despliega la rama main"
+          [ "$CONFIRMACION" = 'DESPLEGAR PORTAL THORAAL EN THORAAL.GITHUB.IO' ] || fallo "frase de confirmación incorrecta"
+          msg=$(git log -1 --format=%B)
+          grep -Eq '^Origen-portafolio: [0-9a-f]{40}$' <<<"$msg" || fallo "el último commit no es una publicación del portafolio"
+          M=.portafolio/manifiesto-sha256.txt
+          [ -f "$M" ] || fallo "falta $M"
+          huella=$(sed -n 's/^Manifiesto-SHA256: \([0-9a-f]\{64\}\)$/\1/p' <<<"$msg")
+          [ -n "$huella" ] && [ "$(sha256sum "$M" | cut -d' ' -f1)" = "$huella" ] || fallo "el manifiesto no es el registrado en el commit"
+          if grep -Evq '^[0-9a-f]{64}  [A-Za-z0-9._-][A-Za-z0-9._/-]*$' "$M" || cut -c67- "$M" | grep -Eq '(^|/)\.\.?(/|$)|//'; then
+            fallo "manifiesto con formato no permitido"
+          fi
+          git ls-files -s | grep -q '^120000' && fallo "la distribución contiene enlaces simbólicos"
+          diff <(cut -c67- "$M" | sort) <(git ls-files | grep -Ev '^(\.github/workflows/pages\.yml|\.portafolio/manifiesto-sha256\.txt)$' | sort) \
+            || fallo "hay archivos fuera del manifiesto o faltan archivos"
+          sha256sum --quiet --strict -c "$M" || fallo "algún archivo no coincide con su huella SHA-256"
+          # Sin tuberías hacia grep -q: con pipefail, un SIGPIPE podría ocultar una coincidencia.
+          restantes=$(cut -c67- "$M" | grep -Ev '^(sw\.js|fraccionador/index\.html|terminos/index\.html)$' || true)
+          grep -Eq '^((.*/)?sw\.js|.*\.webmanifest|cotizaciones.*\.json|assets/index-.*\.js|iconos/.*|AVISO-LEGAL\.txt|fraccionador/.*|terminos/.*)$' <<<"$restantes" \
+            && fallo "contiene un service worker, un manifiesto de aplicación o archivos de la aplicación anterior"
+          huella_de() { awk -v f="$1" 'substr($0, 67) == f { print substr($0, 1, 64) }' "$M"; }
+          [ "$(huella_de sw.js)" = "$SW_TRANSICION_SHA256" ] || fallo "/sw.js falta o no es el service worker de transición versionado"
+          for f in fraccionador/index.html terminos/index.html; do
+            h=$(huella_de "$f")
+            [ -z "$h" ] || [ "$h" = "$AVISO_SHA256" ] || fallo "$f no es el aviso neutral versionado"
+          done
+          while read -r _ f; do
+            case "$f" in .*) continue ;; esac
+            install -D -m 644 "$f" "_site/$f"
+          done < "$M"
+          echo "Distribución verificada: $(grep -c . "$M") archivos, manifiesto $huella"
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  desplegar:
+    needs: verificar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  comprobar-dominio:
+    needs: desplegar
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: El dominio sirve exactamente el manifiesto (falla si no)
+        env:
+          INTENTOS: '48'
+          PAUSA: '15'
+        run: |
+          set -uo pipefail
+          M=.portafolio/manifiesto-sha256.txt
+          base="${URL_SITIO%/}"
+          huella() { curl -fsSL --max-time 20 -H 'Cache-Control: no-cache' "$base/$1?v=$GITHUB_SHA" | sha256sum | cut -d' ' -f1; }
+          for i in $(seq 1 "$INTENTOS"); do
+            pendientes=0
+            while read -r h f; do
+              case "$f" in .*) continue ;; esac
+              [ "$(huella "$f")" = "$h" ] || pendientes=$((pendientes + 1))
+            done < "$M"
+            [ "$(huella '')" = "$(grep '  index\.html$' "$M" | cut -d' ' -f1)" ] || pendientes=$((pendientes + 1))
+            [ "$(huella 'en/')" = "$(grep '  en/index\.html$' "$M" | cut -d' ' -f1)" ] || pendientes=$((pendientes + 1))
+            if [ "$pendientes" -eq 0 ]; then echo "Verificado: $base sirve exactamente el manifiesto."; exit 0; fi
+            echo "Intento $i/$INTENTOS: $pendientes recursos aún no coinciden."
+            sleep "$PAUSA"
+          done
+          echo "::error title=Despliegue no confirmado::$base no sirve la versión esperada. Revisa antes de dar la publicación por buena."
+          exit 1
