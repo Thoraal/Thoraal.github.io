@@ -49,6 +49,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/demo/"/>
   </url>
   <url>
+    <loc>https://thoraal.github.io/demo/reparto/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/demo/reparto/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/demo/distribution/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/demo/reparto/"/>
+  </url>
+  <url>
+    <loc>https://thoraal.github.io/en/demo/distribution/</loc>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/demo/reparto/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/demo/distribution/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thoraal.github.io/demo/reparto/"/>
+  </url>
+  <url>
     <loc>https://thoraal.github.io/proyectos/fraccionador/</loc>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://thoraal.github.io/proyectos/fraccionador/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://thoraal.github.io/en/projects/fraccionador/"/>
